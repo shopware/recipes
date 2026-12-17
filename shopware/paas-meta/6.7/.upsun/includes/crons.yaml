@@ -1,0 +1,3 @@
+scheduler:
+    spec: '*/5 * * * *'
+    cmd: 'APP_CACHE_DIR=/app/localCache php bin/console scheduled-task:run --no-wait'

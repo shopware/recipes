@@ -1,0 +1,28 @@
+env:
+    APP_ENV: prod
+    # Enable HTTP Cache to get cache-control headers
+    SHOPWARE_HTTP_CACHE_ENABLED: 1
+    NODE_VERSION: v22.17.0
+    SHOPWARE_CLI_VERSION: 0.6.17
+    # Elasticsearch, see https://developer.shopware.com/docs/guides/hosting/infrastructure/elasticsearch#activating-and-first-time-indexing
+    SHOPWARE_ES_ENABLED: 0
+    SHOPWARE_ES_INDEXING_ENABLED: 0
+    SHOPWARE_ES_INDEX_PREFIX: "sw6"
+    # Disables the Shopware web installer
+    SHOPWARE_SKIP_WEBINSTALLER: 1
+    # Performance optimization
+    COMPOSER_ROOT_VERSION: 1.0.0
+    # Set the log directory to a path outside of the shared mount to avoid performance issues
+    APP_LOG_DIR: /app/localLog
+php:
+    upload_max_filesize: 32M
+    post_max_size: 32M
+    memory_limit: 512M
+    "zend.assertions": -1
+    "opcache.enable_file_override": 1
+    "opcache.interned_strings_buffer": 20
+    "opcache.validate_timestamps": 0
+    "zend.detect_unicode": 0
+    realpath_cache_ttl: 3600
+    "opcache.memory_consumption": 128M
+    "opcache.max_accelerated_files": 20000

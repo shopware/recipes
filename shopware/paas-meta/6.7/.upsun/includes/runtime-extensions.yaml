@@ -1,0 +1,10 @@
+# Additional PHP extensions that should be loaded.
+- ctype
+- dom
+- iconv
+- mbstring
+- fileinfo
+- intl
+- redis
+- sodium
+- amqp

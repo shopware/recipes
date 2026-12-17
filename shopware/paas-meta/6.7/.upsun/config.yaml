@@ -1,0 +1,75 @@
+# Configuration for projects on flexible resources (Upsun Flex).
+# Projects on fixed resources read .platform/ instead: both use the files in .upsun/includes/,
+# so a change there applies to both. Resources (CPU, memory, disk) are not set in this file,
+# but per environment, with `resources:set` in the CLI or in the Console.
+# Complete list of all available properties: https://docs.upsun.com/create-apps/app-reference/single-runtime-image.html
+applications:
+    app:
+        # PHP 8.5 needs Shopware 6.7.6.0 or newer
+        type: php:8.5
+        build:
+            flavor: none
+        variables: !include ./includes/variables.yaml
+        runtime:
+            extensions: !include ./includes/runtime-extensions.yaml
+        # The hooks that will be performed when the package is deployed.
+        hooks: !include ./includes/hooks.yaml
+        relationships: !include ./includes/relationships.yaml
+        # The mounts that will be performed when the package is deployed.
+        # A "storage" mount is shared by all instances of the app and its workers,
+        # an "instance" mount is local to each of them.
+        mounts:
+            "/files":
+                source: storage
+                source_path: "files"
+            "/public/media":
+                source: storage
+                source_path: "public/media"
+            "/public/thumbnail":
+                source: storage
+                source_path: "public/thumbnail"
+            "/public/theme":
+                source: storage
+                source_path: "public/theme"
+            "/public/sitemap":
+                source: storage
+                source_path: "public/sitemap"
+            "/var":
+                source: storage
+                source_path: "var"
+            "/localCache":
+                source: instance
+                source_path: "localCache"
+            "/localLog":
+                source: instance
+                source_path: "localLog"
+
+        # The configuration of app when it is exposed to the web.
+        web: !include ./includes/web.yaml
+        workers:
+            queue:
+                commands: !include ./includes/worker-queue-commands.yaml
+
+        crons: !include ./includes/crons.yaml
+
+services:
+    db:
+        type: mariadb:11.4
+    cacheredis:
+        type: redis:7.2
+        configuration:
+            maxmemory_policy: volatile-lfu
+    sessionredis:
+        type: redis-persistent:7.2
+        configuration:
+            maxmemory_policy: allkeys-lru
+    # comment if you want to disable rabbitmq
+
+    rabbitmq:
+        type: rabbitmq:3.13
+    # uncomment if you want to use opensearch
+
+    #opensearch:
+    #    type: opensearch:2
+
+routes: !include ./includes/routes.yaml
