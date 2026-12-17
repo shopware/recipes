@@ -23,7 +23,8 @@
                 ".platform/applications.yaml": {
                     "contents": [
                         "-   name: app\r",
-                        "    type: php:8.4\r",
+                        "    # PHP 8.5 needs Shopware 6.7.6.0 or newer\r",
+                        "    type: php:8.5\r",
                         "    build:\r",
                         "        flavor: none\r",
                         "    variables:\r",
@@ -323,7 +324,7 @@
                     "executable": false
                 }
             },
-            "ref": "5f2295c3b497d8bc6e78180850613dfe0e6c3f12"
+            "ref": "ce188d4bead33d462f133e924c43b7dbf885d350"
         }
     }
 }
