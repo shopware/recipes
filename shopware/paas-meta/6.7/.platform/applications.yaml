@@ -1,5 +1,6 @@
 -   name: app
-    type: php:8.4
+    # PHP 8.5 needs Shopware 6.7.6.0 or newer
+    type: php:8.5
     build:
         flavor: none
     variables:
