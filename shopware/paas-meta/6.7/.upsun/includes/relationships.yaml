@@ -1,0 +1,11 @@
+# The relationships of the application with services or other applications.
+# The left-hand side is the name of the relationship as it will be exposed
+# to the application in the PLATFORM_RELATIONSHIPS variable. The right-hand
+# side is in the form `<service name>:<endpoint name>`.
+database: "db:mysql"
+rediscache: "cacheredis:redis"
+redissession: "sessionredis:redis"
+# comment to disable rabbitmq
+rabbitmqqueue: "rabbitmq:rabbitmq"
+# uncomment if you want to use opensearch/elasticsearch
+# opensearch: "opensearch:opensearch"

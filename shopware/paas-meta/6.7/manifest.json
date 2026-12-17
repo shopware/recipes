@@ -2,6 +2,7 @@
     "aliases": ["paas"],
     "copy-from-recipe": {
         ".platform/": ".platform/",
+        ".upsun/": ".upsun/",
         "bin/": "%BIN_DIR%/",
         "config/": "%CONFIG_DIR%/",
         "files/": "files/",

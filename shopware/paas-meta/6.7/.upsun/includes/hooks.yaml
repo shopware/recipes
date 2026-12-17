@@ -1,0 +1,56 @@
+build: |
+    set -e
+    echo "Installing Node ${NODE_VERSION} and shopware-cli ${SHOPWARE_CLI_VERSION}"
+
+    mkdir -p /tmp/tools
+
+    curl -qL -s -o node.tar.xz "https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-x64.tar.xz"
+    tar xf node.tar.xz -C /tmp/tools --strip-components=1
+    curl -qL -s -o shopware-cli.tar.gz https://github.com/shopware/shopware-cli/releases/download/${SHOPWARE_CLI_VERSION}/shopware-cli_Linux_x86_64.tar.gz
+    tar xf shopware-cli.tar.gz -C /tmp/tools shopware-cli
+    mv /tmp/tools/shopware-cli /tmp/tools/bin
+
+    rm node.tar.xz shopware-cli.tar.gz
+
+    export PATH="/tmp/tools/bin:$PATH"
+
+    export APP_CACHE_DIR=$PLATFORM_APP_DIR/localCache
+    export SHOPWARE_SKIP_ASSET_INSTALL_CACHE_INVALIDATION=1
+
+    shopware-cli project ci .
+
+    # Moving files of the mounts to avoid warnings
+    mv $APP_CACHE_DIR ./RO-localCache
+    mv ./var ./RO-var
+
+deploy: |
+    set -e
+
+    echo "Syncing files created during the build in the mounts"
+    rsync -av --delete "${PLATFORM_APP_DIR}/RO-localCache/" "${APP_CACHE_DIR}/"
+    rsync -av "${PLATFORM_APP_DIR}/RO-var/" "${PLATFORM_APP_DIR}/var/"
+
+    echo "Create Dompdf working directories and sync fonts from the vendor folder"
+    if [ ! -d "${PLATFORM_APP_DIR}/var/dompdf/tempDir" ]; then
+        mkdir -p "${PLATFORM_APP_DIR}/var/dompdf/tempDir"
+    fi
+    if [ ! -d "${PLATFORM_APP_DIR}/var/dompdf/fontCache" ]; then
+        mkdir -p "${PLATFORM_APP_DIR}/var/dompdf/fontCache"
+    fi
+    rsync -av "${PLATFORM_APP_DIR}/vendor/dompdf/dompdf/lib/fonts" "${PLATFORM_APP_DIR}/var/dompdf/fontDir"
+
+    php vendor/bin/shopware-deployment-helper run --skip-asset-install --skip-theme-compile
+
+    if [ "$PLATFORM_ENVIRONMENT_TYPE" != production ]; then
+        echo "==================================================="
+        echo "UPDATE SALES CHANNEL DOMAIN IF ENVIRONMENT TYPE IS NOT PRODUCTION"
+        echo "==================================================="
+
+        export FRONTEND_URL=`echo $PLATFORM_ROUTES | base64 --decode | jq -r 'to_entries[] | select(.value.id=="shopware") | .key'`
+        export FRONTEND_DOMAIN=`php -r 'echo parse_url($_SERVER["FRONTEND_URL"], PHP_URL_HOST);'`
+        bin/console sales-channel:update:domain "$FRONTEND_DOMAIN"
+    fi
+post_deploy: |
+    set -e
+
+    php bin/console theme:compile --sync
