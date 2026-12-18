@@ -14,7 +14,12 @@
                     "default_redis_host": "rediscache.internal",
                     "default_redis_port": "6379",
                     "env(CACHE_URL)": "redis://localhost"
-                }
+                },
+                "post-install-output": [
+                    "* Network storage: if this project has never been deployed, change <comment>network-storage:2.0</comment> to <comment>network-storage:1.0</comment> in <comment>.platform/services.yaml</comment> before its first push. Version 2.0 is deprecated, and 1.0 is recommended.",
+                    "  * On a project that is already deployed, do not change it: the service would be replaced by an empty one, and all its files would be lost.",
+                    "  * To move an existing project to 1.0, see https://fixed.docs.upsun.com/add-services/network-storage.html#migration-options"
+                ]
             },
             "files": {
                 ".platform/applications.yaml": {
@@ -232,19 +237,21 @@
                         "    disk: 2048",
                         "",
                         "cacheredis:",
-                        "    type: redis:7.2",
+                        "    type: redis:8.8",
                         "    configuration:",
                         "        maxmemory_policy: volatile-lfu",
                         "",
                         "sessionredis:",
-                        "    type: redis-persistent:7.2",
+                        "    type: redis-persistent:8.8",
                         "    disk: 1024",
                         "    configuration:",
                         "        maxmemory_policy: allkeys-lru",
                         "",
                         "# comment if you want to disable rabbitmq",
+                        "# An existing RabbitMQ service must be upgraded one version at a time, deploying each step,",
+                        "# e.g. 3.13 -> 4.0 -> 4.1 -> 4.2 -> 4.3: the platform refuses a deployment that skips one.",
                         "rabbitmq:",
-                        "    type: rabbitmq:3.13",
+                        "    type: rabbitmq:4.3",
                         "    disk: 1024",
                         "",
                         "# uncomment if you want to use opensearch",
@@ -331,7 +338,7 @@
                     "executable": false
                 }
             },
-            "ref": "8e052729fd84b7704605d8d65cc13a5cd6123644"
+            "ref": "aaaba3d06ac4d44801df1d59dc42312533ad450e"
         }
     }
 }
