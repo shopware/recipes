@@ -56,20 +56,22 @@ services:
     db:
         type: mariadb:11.4
     cacheredis:
-        type: redis:7.2
+        type: redis:8.8
         configuration:
             maxmemory_policy: volatile-lfu
     sessionredis:
-        type: redis-persistent:7.2
+        type: redis-persistent:8.8
         configuration:
             maxmemory_policy: allkeys-lru
     # comment if you want to disable rabbitmq
 
+    # An existing RabbitMQ service must be upgraded one version at a time, deploying each step,
+    # e.g. 3.13 -> 4.0 -> 4.1 -> 4.2 -> 4.3: the platform refuses a deployment that skips one.
     rabbitmq:
-        type: rabbitmq:3.13
-    # uncomment if you want to use opensearch
+        type: rabbitmq:4.3
+    # uncomment if you want to use opensearch (OpenSearch 3 needs Shopware 6.7.3.1 or newer)
 
     #opensearch:
-    #    type: opensearch:2
+    #    type: opensearch:3
 
 routes: !include ./includes/routes.yaml
