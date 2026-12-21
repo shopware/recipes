@@ -13,6 +13,7 @@ Additional recipes can be found on the [Main Recipes Repository](https://github.
 | [nyholm/psr7](https://packagist.org/packages/nyholm/psr7) | [1.0](../../../tree/main/nyholm/psr7/1.0) |  |
 | [open-telemetry/opentelemetry-logger-monolog](https://packagist.org/packages/open-telemetry/opentelemetry-logger-monolog) | [1.0](../../../tree/main/open-telemetry/opentelemetry-logger-monolog/1.0) |  |
 | [pentatrion/vite-bundle](https://packagist.org/packages/pentatrion/vite-bundle) | [6.5](../../../tree/main/pentatrion/vite-bundle/6.5) |  |
+| [sentry/sentry-symfony](https://packagist.org/packages/sentry/sentry-symfony) | [5.0](../../../tree/main/sentry/sentry-symfony/5.0) |  |
 | [shopware/administration](https://packagist.org/packages/shopware/administration) | [6.7](../../../tree/main/shopware/administration/6.7) |  |
 | [shopware/core](https://packagist.org/packages/shopware/core) | [6.7](../../../tree/main/shopware/core/6.7) |  |
 | [shopware/docker](https://packagist.org/packages/shopware/docker) | [0.3](../../../tree/main/shopware/docker/0.3) |  |

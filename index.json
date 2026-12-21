@@ -79,6 +79,9 @@
         "pentatrion/vite-bundle": [
             "6.5"
         ],
+        "sentry/sentry-symfony": [
+            "5.0"
+        ],
         "shopware/administration": [
             "6.4",
             "6.6",
@@ -190,6 +193,12 @@
         "nyholm/psr7": {
             "1.0": {
                 "php-http/discovery": ">=1.18"
+            }
+        },
+        "sentry/sentry-symfony": {
+            "5.0": {
+                "symfony/framework-bundle": "<5.4",
+                "symfony/monolog-bundle": "<3.7"
             }
         },
         "symfony/messenger": {
